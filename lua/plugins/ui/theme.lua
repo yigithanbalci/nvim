@@ -73,6 +73,19 @@ return {
   {
     "zaldih/themery.nvim",
     lazy = false,
+    init = function()
+      -- Themery only maps j/k/<Up>/<Down>. Plain <C-n>/<C-p> move the cursor
+      -- without updating Themery's position, so preview and save go wrong.
+      -- remap = true makes them act as whatever j/k are mapped to in the picker.
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "themery",
+        callback = function(ev)
+          local o = { buffer = ev.buf, remap = true, nowait = true, silent = true }
+          vim.keymap.set("n", "<C-n>", "j", vim.tbl_extend("force", o, { desc = "Themery next" }))
+          vim.keymap.set("n", "<C-p>", "k", vim.tbl_extend("force", o, { desc = "Themery prev" }))
+        end,
+      })
+    end,
     opts = {
       globalAfter = [[ _G.SetBGTransparentIfTransparentEnabled() ]],
       themes = {
