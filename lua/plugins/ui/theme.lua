@@ -59,6 +59,9 @@ _G.SetBGTransparentIfTransparentEnabled = function()
   end
 end
 
+-- NOTE: not used, <leader>ut below has its own code that also works with Themery. Kept for toggling without
+-- Themery, but fix the order before using it: it applies the current state first and flips it after, so the
+-- screen shows the opposite of what is saved.
 function ToggleTransparency()
   if _G.transparent_enabled then
     SetBGTransparent()
