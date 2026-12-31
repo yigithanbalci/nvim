@@ -1,17 +1,14 @@
-if _G.yeet.search == "telescope" then
-  return {}
-elseif _G.yeet.search == "fzf-lua" then
-  return {
-    -- TODO yigithanbalci 2026-03-29: Add multiline match for grep
-    {
-      "ibhagwan/fzf-lua",
-      keys = {
-        { "<leader><space>", "<cmd>FzfLua buffers sort_mru=true sort_lastused=true<cr>", desc = "Buffers" },
-        { "<leader>gd", false }, -- Disable LazyVim's fzf-lua Git Diff so diffview.nvim owns <leader>gd
-        { "<leader>gD", false }, -- Disable LazyVim's fzf-lua Git Diff so diffview.nvim owns <leader>gD
-      },
-    },
-  }
-else
+if _G.yeet.search ~= "fzf-lua" then
   return {}
 end
+return {
+  -- TODO yigithanbalci 2026-03-29: Add multiline match for grep
+  {
+    "ibhagwan/fzf-lua",
+    keys = {
+      { "<leader><space>", "<cmd>FzfLua buffers sort_mru=true sort_lastused=true<cr>", desc = "Buffers" },
+      { "<leader>gd", false }, -- Disable LazyVim's fzf-lua Git Diff so diffview.nvim owns <leader>gd
+      { "<leader>gD", false }, -- Disable LazyVim's fzf-lua Git Diff so diffview.nvim owns <leader>gD
+    },
+  },
+}
