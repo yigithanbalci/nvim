@@ -19,7 +19,8 @@ local function github_cmds()
   return {
     {
       title = "Notifications",
-      cmd = "gh notify -s -a -n5", --NOTE: this is an extension to gh CLI tool
+      -- NOTE: `gh notify` is an extension (meiji163/gh-notify); show an install hint when it's missing
+      cmd = [[if gh extension list 2>/dev/null | grep -q 'gh-notify'; then gh notify -s -a -n5; else echo "gh-notify not installed: gh extension install meiji163/gh-notify"; fi]],
       action = function()
         vim.ui.open("https://github.com/notifications")
       end,

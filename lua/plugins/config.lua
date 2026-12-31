@@ -6,10 +6,8 @@ local cfg = {
     copilot = { enabled = false },
     copilot_chat = { enabled = false },
     --NOTE: copilot-native works better with sidekick I assume
-    -- TODO yigithanbalci 2026-03-31: tryout copilot native after nvim 0.12 update
-    -- it requires that
-    copilot_native = { enabled = false },
-    sidekick = { enabled = false },
+    copilot_native = { enabled = true },
+    sidekick = { enabled = true },
     _99 = { enabled = false },
   },
   coding = {
@@ -41,20 +39,20 @@ local cfg = {
     neogit = { enabled = true },
   },
   langs = {
-    clangd = { enabled = true },
-    cmake = { enabled = true },
-    go = { enabled = true },
-    flutter = { enabled = true, config = "flutter-tools" },
+    clangd = { enabled = false },
+    cmake = { enabled = false },
+    go = { enabled = false },
+    flutter = { enabled = false, config = "flutter-tools" },
     java = { enabled = true },
     json = { enabled = true },
     markdown = { enabled = true },
     ocaml = { enabled = false },
     python = { enabled = true, lsp = "pyright", ruff = "ruff" },
-    rust = { enabled = true, diagnostics = "rust-analyzer" },
+    rust = { enabled = false, diagnostics = "rust-analyzer" },
     sql = { enabled = true },
     toml = { enabled = true },
     typescript = { enabled = true },
-    zig = { enabled = true },
+    zig = { enabled = false },
   },
   linters = { eslint = { enabled = true } },
 }

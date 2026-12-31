@@ -28,7 +28,6 @@ end
 return {
   {
     "mfussenegger/nvim-dap",
-    optional = true,
     dependencies = {
       {
         "rcarriga/nvim-dap-ui",
