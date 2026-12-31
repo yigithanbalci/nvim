@@ -10,7 +10,7 @@ opt.guicursor = "" -- make cursor block in insert mode
 
 -- My configs table that will be used a lot of places
 _G.yeet = _G.yeet or {}
-_G.yeet.search = "fzf-lua" -- "fzf-lua" | "snacks" | "telescope"
+_G.yeet.search = "snacks" -- "fzf-lua" | "snacks" | "telescope"
 
 -- Tell LazyVim which picker and explorer to set up, based on my own config. Otherwise it
 -- decides from install_version in lazyvim.json. LazyVim only knows neo-tree and snacks as

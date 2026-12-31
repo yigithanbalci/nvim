@@ -102,7 +102,7 @@ map("n", "<leader>fs", "<cmd>noautocmd w<cr>", { desc = "Save without formatting
 
 -- LazyVim v15.14.0 Defaults for Git (remapped under <leader>gv for Vanilla) --
 --#region
---NOTE: Left git commits in fzf-lua and git-explorer in neotree for now 
+--NOTE: Left git commits in the LazyVim picker and git-explorer in neotree for now 
 -- LazyGit
 if vim.fn.executable("lazygit") == 1 then
   map("n", "<leader>gu", function() Snacks.lazygit({ cwd = LazyVim.root.git() }) end, { desc = "Lazygit (Root Dir)" })

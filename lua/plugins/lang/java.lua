@@ -32,7 +32,9 @@ return {
     ft = { "java", "yaml", "jproperties" },
     dependencies = {
       "mfussenegger/nvim-jdtls", -- or nvim-java, nvim-lspconfig
-      "ibhagwan/fzf-lua", -- optional, for UI features like symbol picking. Other pickers (e.g., telescope.nvim) can also be used.
+      -- NOTE: spring-boot.nvim only needs a picker for vim.ui.select (e.g. symbol picking), which
+      -- snacks handles now. Uncomment when _G.yeet.search in config/options.lua is "fzf-lua" again.
+      -- "ibhagwan/fzf-lua", -- optional, for UI features like symbol picking. Other pickers (e.g., telescope.nvim) can also be used.
     },
     opts = {},
   },
