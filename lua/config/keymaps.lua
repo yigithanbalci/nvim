@@ -91,6 +91,8 @@ map("n", "<leader>fs", "<cmd>noautocmd w<cr>", { desc = "Save without formatting
 
 -- LazyVim v15.14.0 Defaults for Git (remapped under <leader>gv for Vanilla) --
 --#region
+-- One mapping per line is easier to read here, so keep format on save away from it
+-- stylua: ignore start
 --NOTE: Left git commits in the LazyVim picker and git-explorer in neotree for now 
 -- LazyGit
 if vim.fn.executable("lazygit") == 1 then
@@ -110,6 +112,7 @@ map({ "n", "x" }, "<leader>gvB", function() Snacks.gitbrowse() end, { desc = "Gi
 map({ "n", "x" }, "<leader>gvY", function()
   Snacks.gitbrowse({ open = function(url) vim.fn.setreg("+", url) end, notify = false })
 end, { desc = "Git Browse (copy)" })
+-- stylua: ignore end
 --#endregion
 
 -- NOTE: New File, moved from LazyVim's default <leader>fn to <leader>fN
