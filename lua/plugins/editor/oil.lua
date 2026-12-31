@@ -52,7 +52,7 @@ return {
       {
         "<leader>fO",
         function()
-          require("oil").open()()
+          require("oil").open()
         end,
         desc = "Explorer Oil (cwd)",
         remap = true,

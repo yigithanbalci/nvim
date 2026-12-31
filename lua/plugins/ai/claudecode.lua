@@ -20,7 +20,7 @@ return {
             if vim.b[buf].claudecode_diff_tab_name then
               local ok, terminal = pcall(require, "claudecode.terminal")
               if ok then
-                terminal.toggle()()
+                terminal.toggle()
               end
             end
           end)
