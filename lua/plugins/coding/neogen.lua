@@ -1,42 +1,9 @@
 if not _G.yeet.plugins.coding.neogen.enabled then
   return {}
 end
+-- Neogen, generates documentation comments with <leader>cn
+-- NOTE: LazyVim's neogen extra does the setup, enabled by coding.neogen in plugins/config.lua through
+-- MAPS in plugins/spec.lua. This file only adds custom overrides, they are merged with the extra.
 return {
-  {
-    "danymat/neogen",
-    dependencies = LazyVim.has("mini.snippets") and { "mini.snippets" } or {},
-    cmd = "Neogen",
-    keys = {
-      {
-        "<leader>cn",
-        function()
-          require("neogen").generate()
-        end,
-        desc = "Generate Annotations (Neogen)",
-      },
-    },
-    opts = function(_, opts)
-      if opts.snippet_engine ~= nil then
-        return
-      end
-
-      local map = {
-        ["LuaSnip"] = "luasnip",
-        ["mini.snippets"] = "mini",
-        ["nvim-snippy"] = "snippy",
-        ["vim-vsnip"] = "vsnip",
-      }
-
-      for plugin, engine in pairs(map) do
-        if LazyVim.has(plugin) then
-          opts.snippet_engine = engine
-          return
-        end
-      end
-
-      if vim.snippet then
-        opts.snippet_engine = "nvim"
-      end
-    end,
-  },
+  { "danymat/neogen" },
 }

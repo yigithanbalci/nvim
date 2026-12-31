@@ -2,25 +2,38 @@ if not _G.yeet.plugins.editor.neo_tree.enabled then
   return {}
 end
 -- Neotree file manager
--- NOTE: neo-tree is enabled by LazyVim default, this file only adds custom overrides
+-- NOTE: LazyVim's neo-tree extra does the base setup, this file only adds custom overrides
+-- Used by the <leader>fn keys below, and by <leader>e / <leader>E when it is the chosen file_explorer
+local explorer = {
+  cwd = function()
+    require("neo-tree.command").execute({ toggle = true, dir = vim.uv.cwd() })
+  end,
+  file = function()
+    require("neo-tree.command").execute({ toggle = true, dir = vim.fn.expand("%:p:h") })
+  end,
+  root = function()
+    require("neo-tree.command").execute({ toggle = true, dir = LazyVim.root() })
+  end,
+}
+_G.yeet.explorers["neo-tree"] = explorer
+
 return {
   {
     "nvim-neo-tree/neo-tree.nvim",
     keys = {
-      {
-        "<leader>fn",
-        function()
-          require("neo-tree.command").execute({ toggle = true, dir = LazyVim.root() })
-        end,
-        desc = "Explorer NeoTree (Root Dir)",
-      },
-      {
-        "<leader>fN",
-        function()
-          require("neo-tree.command").execute({ toggle = true, dir = vim.uv.cwd() })
-        end,
-        desc = "Explorer NeoTree (cwd)",
-      },
+      -- NOTE: drop the explorer keys of LazyVim's neo-tree extra. lazy.nvim sets a plugin's keys again when
+      -- it loads, so after e.g. <leader>ge these would replace mine from config/keymaps.lua, and <leader>e
+      -- would open neo-tree instead of editor.file_explorer until restart.
+      { "<leader>fe", false },
+      { "<leader>fE", false },
+      { "<leader>e", false },
+      { "<leader>E", false },
+      -- NOTE: keep this group entry, it stops LazyVim from mapping <leader>fn to "New File".
+      -- New File is on <leader>fN instead, details at the end of config/keymaps.lua
+      { "<leader>fn", "", desc = "+neo-tree" },
+      { "<leader>fnc", explorer.cwd, desc = "NeoTree (cwd)" },
+      { "<leader>fnf", explorer.file, desc = "NeoTree (Directory of Current File)" },
+      { "<leader>fnr", explorer.root, desc = "NeoTree (Root Dir)" },
       {
         "<leader>ge",
         function()

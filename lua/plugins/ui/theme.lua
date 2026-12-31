@@ -59,6 +59,9 @@ _G.SetBGTransparentIfTransparentEnabled = function()
   end
 end
 
+-- NOTE: not used, <leader>ut below has its own code that also works with Themery. Kept for toggling without
+-- Themery, but fix the order before using it: it applies the current state first and flips it after, so the
+-- screen shows the opposite of what is saved.
 function ToggleTransparency()
   if _G.transparent_enabled then
     SetBGTransparent()
@@ -70,6 +73,7 @@ function ToggleTransparency()
 end
 
 return {
+  -- NOTE: Catpuccin is loaded by LazyVim, so we don't need to load it here.
   {
     "zaldih/themery.nvim",
     lazy = false,
@@ -110,9 +114,22 @@ return {
         { name = "Catppuccin Mocha", colorscheme = "catppuccin-mocha" },
 
         -- Gruvbox (material and classic)
-        { name = "Gruvbox Material Soft", colorscheme = "gruvbox-material" }, -- set background via `vim.g`
-        { name = "Gruvbox Material Medium", colorscheme = "gruvbox-material" },
-        { name = "Gruvbox Material Hard", colorscheme = "gruvbox-material" },
+        -- NOTE: Gruvbox Material and Ayu read their style while loading, so set it in before, not after
+        {
+          name = "Gruvbox Material Soft",
+          colorscheme = "gruvbox-material",
+          before = [[vim.g.gruvbox_material_background="soft"]],
+        },
+        {
+          name = "Gruvbox Material Medium",
+          colorscheme = "gruvbox-material",
+          before = [[vim.g.gruvbox_material_background="medium"]],
+        },
+        {
+          name = "Gruvbox Material Hard",
+          colorscheme = "gruvbox-material",
+          before = [[vim.g.gruvbox_material_background="hard"]],
+        },
         { name = "Gruvbox (ellisonleao)", colorscheme = "gruvbox" },
 
         -- TokyoNight
@@ -122,13 +139,10 @@ return {
         { name = "TokyoNight Day", colorscheme = "tokyonight-day" },
 
         -- Ayu
-        { name = "Ayu Light", colorscheme = "ayu", after = [[vim.g.ayucolor="light"]] },
-        { name = "Ayu Mirage", colorscheme = "ayu", after = [[vim.g.ayucolor="light"]] },
-        { name = "Ayu Dark", colorscheme = "ayu", after = [[vim.g.ayucolor="dark"]] },
+        { name = "Ayu Light", colorscheme = "ayu", before = [[vim.g.ayucolor="light"]] },
+        { name = "Ayu Mirage", colorscheme = "ayu", before = [[vim.g.ayucolor="mirage"]] },
+        { name = "Ayu Dark", colorscheme = "ayu", before = [[vim.g.ayucolor="dark"]] },
       },
-    },
-    themeConfig = {
-      defaultTheme = "TokyoNight Storm",
     },
     keys = {
       {
@@ -178,59 +192,6 @@ return {
 
       return opts
     end,
-  },
-  {
-    "catppuccin/nvim",
-    lazy = true,
-    name = "catppuccin",
-    opts = {
-      integrations = {
-        aerial = true,
-        alpha = true,
-        bufferline = true,
-        cmp = true,
-        dashboard = true,
-        flash = true,
-        fzf = true,
-        grug_far = true,
-        gitsigns = true,
-        headlines = true,
-        illuminate = true,
-        indent_blankline = { enabled = true },
-        leap = true,
-        lsp_trouble = true,
-        mason = true,
-        markdown = true,
-        mini = true,
-        native_lsp = {
-          enabled = true,
-          underlines = {
-            errors = { "undercurl" },
-            hints = { "undercurl" },
-            warnings = { "undercurl" },
-            information = { "undercurl" },
-          },
-        },
-        navic = { enabled = true, custom_bg = "lualine" },
-        neotest = true,
-        neotree = true,
-        noice = true,
-        notify = true,
-        semantic_tokens = true,
-        snacks = true,
-        telescope = true,
-        treesitter = true,
-        treesitter_context = true,
-        which_key = true,
-      },
-    },
-    specs = {
-      {
-        "akinsho/bufferline.nvim",
-        optional = true,
-        opts = {},
-      },
-    },
   },
   {
     "folke/tokyonight.nvim",

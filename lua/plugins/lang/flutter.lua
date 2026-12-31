@@ -1,4 +1,5 @@
---NOTE: Flutter is not supported by LazuVim directly for now
+-- NOTE: LazyVim has a Dart extra (lang.dart), but nothing for Flutter itself, so flutter-tools is used here.
+-- Don't enable both without checking, each one sets up the Dart language server
 if not _G.yeet.plugins.langs.flutter.enabled then
   return {}
 elseif _G.yeet.plugins.langs.flutter.config == "flutter-tools" then
@@ -8,11 +9,12 @@ elseif _G.yeet.plugins.langs.flutter.config == "flutter-tools" then
       lazy = false,
       dependencies = {
         "nvim-lua/plenary.nvim",
-        "stevearc/dressing.nvim", -- optional for vim.ui.select
       },
       opts = {
-        settings = {
-          enableSnippet = true,
+        lsp = {
+          settings = {
+            enableSnippets = true,
+          },
         },
       },
     },

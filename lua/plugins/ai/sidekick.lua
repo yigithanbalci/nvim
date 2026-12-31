@@ -7,13 +7,14 @@ return {
     -- stylua: ignore
     keys = {
       -- Nullify LazyVim sidekick extra defaults to avoid conflicts
+      -- NOTE: false only disables the given modes (normal by default)
       { "<leader>aa", false },
       { "<leader>as", false },
       { "<leader>ad", false },
-      { "<leader>at", false },
+      { "<leader>at", false, mode = { "n", "x" } },
       { "<leader>af", false },
-      { "<leader>av", false },
-      { "<leader>ap", false },
+      { "<leader>av", false, mode = "x" },
+      { "<leader>ap", false, mode = { "n", "x" } },
       -- nes is also useful in normal mode
       { "<tab>", LazyVim.cmp.map({ "ai_nes" }, "<tab>"), mode = { "n" }, expr = true },
       { "<leader>a", "", desc = "+ai", mode = { "n", "v" } },

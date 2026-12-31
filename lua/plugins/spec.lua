@@ -15,6 +15,7 @@ local MAPS = {
     blink = "lazyvim.plugins.extras.coding.blink",
     luasnip = "lazyvim.plugins.extras.coding.luasnip",
     mini_surround = "lazyvim.plugins.extras.coding.mini-surround",
+    neogen = "lazyvim.plugins.extras.coding.neogen",
   },
   editor = {
     mini_files = "lazyvim.plugins.extras.editor.mini-files",

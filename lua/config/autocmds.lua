@@ -11,6 +11,16 @@
 -- Uses buf_request_sync so each action completes before the next one starts
 -- and before BufWritePre returns (which triggers formatting)
 --TODO: make this work with any lsp?
+
+-- vtsls returns a follow-up command meant for VS Code with organizeImports (_typescript.didOrganizeImports).
+-- It does not support that command itself, so sending it back only shows a warning
+local function supports_command(client, name)
+  local provider = client.server_capabilities.executeCommandProvider
+  return client.commands[name] ~= nil
+    or vim.lsp.commands[name] ~= nil
+    or vim.tbl_contains(provider and provider.commands or {}, name)
+end
+
 local function ts_lsp_action_sync(action, timeout)
   timeout = timeout or 3000
   local bufnr = vim.api.nvim_get_current_buf()
@@ -51,8 +61,10 @@ local function ts_lsp_action_sync(action, timeout)
       if r.edit then
         vim.lsp.util.apply_workspace_edit(r.edit, client.offset_encoding)
       end
-      if r.command then
-        client:exec_cmd(r.command, { bufnr = bufnr })
+      -- r is either a code action with a command in it, or a plain command
+      local command = type(r.command) == "string" and r or r.command
+      if command and supports_command(client, command.command) then
+        client:exec_cmd(command, { bufnr = bufnr })
       end
       ::continue::
     end

@@ -4,10 +4,10 @@ return {
     "LazyVim/LazyVim",
     opts = {
       colorscheme = "tokyonight",
-    },
-    news = {
-      lazyvim = true,
-      neovim = true,
+      news = {
+        lazyvim = true,
+        neovim = true,
+      },
     },
   },
 }
