@@ -35,24 +35,22 @@ return {
         return commentstring:gsub("%%s", "")
       end
 
-      ls.add_snippets("all", {
-        s("todo", {
-          f(line_comment, {}), -- dynamic comment prefix
-          t("TODO "),
-          f(git_username, {}),
-          t(" "),
-          f(current_date, {}),
-          t(": "),
-        }),
-        s("note", {
-          f(line_comment, {}),
-          t("NOTE "),
-          f(git_username, {}),
-          t(" "),
-          f(current_date, {}),
-          t(": "),
-        }),
-      })
+      -- A snippet for each todo comment keyword: todo -> "-- TODO(<git username> <date>): "
+      local snippets = {}
+      for _, keyword in ipairs(require("config.todo_keywords").all()) do
+        table.insert(
+          snippets,
+          s(keyword:lower(), {
+            f(line_comment, {}), -- dynamic comment prefix
+            t(keyword .. "("),
+            f(git_username, {}),
+            t(" "),
+            f(current_date, {}),
+            t("): "),
+          })
+        )
+      end
+      ls.add_snippets("all", snippets)
 
       return opts
     end,
