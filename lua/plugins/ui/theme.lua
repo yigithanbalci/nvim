@@ -128,9 +128,6 @@ return {
         { name = "Ayu Dark", colorscheme = "ayu", after = [[vim.g.ayucolor="dark"]] },
       },
     },
-    themeConfig = {
-      defaultTheme = "TokyoNight Storm",
-    },
     keys = {
       {
         "<leader>uu",
