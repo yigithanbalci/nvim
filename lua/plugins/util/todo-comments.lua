@@ -33,7 +33,10 @@ return {
       -- Without these limits, lowercase words like test, fix or note would match in normal sentences.
       highlight = {
         -- vim regex (very magic). Start of a comment: first word of the line, or after a comment marker
-        pattern = [[%(^\W*|.*%(--|//|#|;|\*)\s*)<(KEYWORDS)>%(\s*%(\([^)]*\))?\s*:|[^:]*\d+-\d+-\d+\s*:)]],
+        -- The outer ( ) returns the keyword up to the colon, e.g. "bug:" and not only "bug". The plugin
+        -- looks for the first place on the line with that text, and in `debug(x) -- bug: y` a plain "bug"
+        -- is found inside debug, so the comment was not highlighted. It also colors all of TODO(name):
+        pattern = [[%(^\W*|.*%(--|//|#|;|\*)\s*)(<(KEYWORDS)>%(\s*%(\([^)]*\))?\s*:|[^:]*\d+-\d+-\d+\s*:))]],
       },
       search = {
         -- ripgrep regex. It also reads code, so the comment marker is required here
