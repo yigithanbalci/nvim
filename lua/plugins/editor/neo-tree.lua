@@ -2,7 +2,7 @@ if not _G.yeet.plugins.editor.neo_tree.enabled then
   return {}
 end
 -- Neotree file manager
--- NOTE: neo-tree is enabled by LazyVim default, this file only adds custom overrides
+-- NOTE: LazyVim's neo-tree extra does the base setup, this file only adds custom overrides
 return {
   {
     "nvim-neo-tree/neo-tree.nvim",

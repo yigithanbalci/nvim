@@ -10,7 +10,13 @@ opt.guicursor = "" -- make cursor block in insert mode
 
 -- My configs table that will be used a lot of places
 _G.yeet = _G.yeet or {}
-_G.yeet.search = "fzf-lua"
+_G.yeet.search = "fzf-lua" -- "fzf-lua" | "snacks" | "telescope"
+
+-- Tell LazyVim which picker and explorer to set up, based on my own config. Otherwise it
+-- decides from install_version in lazyvim.json. LazyVim only knows neo-tree and snacks as
+-- explorers, what <leader>e opens is still decided by editor.file_explorer in plugins/config.lua
+vim.g.lazyvim_picker = _G.yeet.search == "fzf-lua" and "fzf" or _G.yeet.search
+vim.g.lazyvim_explorer = _G.yeet.plugins.editor.neo_tree.enabled and "neo-tree" or "snacks"
 
 -- Pin Node.js to nvm default so all plugins/LSPs use an LTS version,
 -- regardless of any `nvm use` done in the shell before launching nvim.

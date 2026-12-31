@@ -23,7 +23,7 @@ local cfg = {
     -- Default file explorer for <leader>fe / <leader>fE
     -- Options: "snacks" | "neo-tree" | "mini_files" | "oil"
     file_explorer = "oil",
-    -- NOTE: neo-tree is enabled by LazyVim default, this flag controls custom overrides
+    -- NOTE: controls LazyVim's neo-tree extra (see config/options.lua) and my custom overrides
     neo_tree = { enabled = true },
     mini_files = { enabled = true },
     oil = { enabled = true },
