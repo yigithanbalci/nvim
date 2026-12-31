@@ -61,5 +61,7 @@ local cfg = {
 -- Inject into your global namespace
 _G.yeet = _G.yeet or {}
 _G.yeet.plugins = cfg
+-- Filled by each enabled explorer in plugins/editor/: { cwd = fn, file = fn, root = fn }
+_G.yeet.explorers = {}
 
 return cfg

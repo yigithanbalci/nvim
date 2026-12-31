@@ -17,31 +17,27 @@ local specs = {
 }
 
 if _G.yeet.plugins.editor.snacks_explorer.enabled then
+  -- Used by the <leader>fS keys below, and by <leader>e / <leader>E when it is the chosen file_explorer
+  local explorer = {
+    cwd = function()
+      Snacks.explorer({ cwd = vim.uv.cwd() })
+    end,
+    file = function()
+      Snacks.explorer({ cwd = vim.fn.expand("%:p:h") })
+    end,
+    root = function()
+      Snacks.explorer({ cwd = LazyVim.root() })
+    end,
+  }
+  _G.yeet.explorers.snacks = explorer
+
   table.insert(specs, {
     "snacks.nvim",
     keys = {
       { "<leader>fS", "", desc = "+snacks explorer" },
-      {
-        "<leader>fSc",
-        function()
-          Snacks.explorer({ cwd = vim.uv.cwd() })
-        end,
-        desc = "Snacks Explorer (cwd)",
-      },
-      {
-        "<leader>fSf",
-        function()
-          Snacks.explorer({ cwd = vim.fn.expand("%:p:h") })
-        end,
-        desc = "Snacks Explorer (Directory of Current File)",
-      },
-      {
-        "<leader>fSr",
-        function()
-          Snacks.explorer({ cwd = LazyVim.root() })
-        end,
-        desc = "Snacks Explorer (Root Dir)",
-      },
+      { "<leader>fSc", explorer.cwd, desc = "Snacks Explorer (cwd)" },
+      { "<leader>fSf", explorer.file, desc = "Snacks Explorer (Directory of Current File)" },
+      { "<leader>fSr", explorer.root, desc = "Snacks Explorer (Root Dir)" },
     },
   })
 end

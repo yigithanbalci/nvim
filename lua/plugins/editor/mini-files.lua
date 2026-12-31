@@ -2,6 +2,20 @@ if not _G.yeet.plugins.editor.mini_files.enabled then
   return {}
 end
 -- Mini-files file manager
+-- Used by the <leader>fm keys below, and by <leader>e / <leader>E when it is the chosen file_explorer
+local explorer = {
+  cwd = function()
+    require("mini.files").open(vim.uv.cwd(), true)
+  end,
+  file = function()
+    require("mini.files").open(vim.api.nvim_buf_get_name(0), true)
+  end,
+  root = function()
+    require("mini.files").open(LazyVim.root(), true)
+  end,
+}
+_G.yeet.explorers.mini_files = explorer
+
 return {
   {
     "nvim-mini/mini.files",
@@ -69,27 +83,9 @@ return {
     keys = {
       { "<leader>fM", false }, -- LazyVim default, replaced by the group below
       { "<leader>fm", "", desc = "+mini.files" },
-      {
-        "<leader>fmc",
-        function()
-          require("mini.files").open(vim.uv.cwd(), true)
-        end,
-        desc = "mini.files (cwd)",
-      },
-      {
-        "<leader>fmf",
-        function()
-          require("mini.files").open(vim.api.nvim_buf_get_name(0), true)
-        end,
-        desc = "mini.files (Directory of Current File)",
-      },
-      {
-        "<leader>fmr",
-        function()
-          require("mini.files").open(LazyVim.root(), true)
-        end,
-        desc = "mini.files (Root Dir)",
-      },
+      { "<leader>fmc", explorer.cwd, desc = "mini.files (cwd)" },
+      { "<leader>fmf", explorer.file, desc = "mini.files (Directory of Current File)" },
+      { "<leader>fmr", explorer.root, desc = "mini.files (Root Dir)" },
     },
   },
 }

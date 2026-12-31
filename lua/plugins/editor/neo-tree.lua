@@ -3,6 +3,20 @@ if not _G.yeet.plugins.editor.neo_tree.enabled then
 end
 -- Neotree file manager
 -- NOTE: LazyVim's neo-tree extra does the base setup, this file only adds custom overrides
+-- Used by the <leader>fn keys below, and by <leader>e / <leader>E when it is the chosen file_explorer
+local explorer = {
+  cwd = function()
+    require("neo-tree.command").execute({ toggle = true, dir = vim.uv.cwd() })
+  end,
+  file = function()
+    require("neo-tree.command").execute({ toggle = true, dir = vim.fn.expand("%:p:h") })
+  end,
+  root = function()
+    require("neo-tree.command").execute({ toggle = true, dir = LazyVim.root() })
+  end,
+}
+_G.yeet.explorers["neo-tree"] = explorer
+
 return {
   {
     "nvim-neo-tree/neo-tree.nvim",
@@ -17,27 +31,9 @@ return {
       -- NOTE: keep this group entry, it stops LazyVim from mapping <leader>fn to "New File".
       -- New File is on <leader>fN instead, details at the end of config/keymaps.lua
       { "<leader>fn", "", desc = "+neo-tree" },
-      {
-        "<leader>fnc",
-        function()
-          require("neo-tree.command").execute({ toggle = true, dir = vim.uv.cwd() })
-        end,
-        desc = "NeoTree (cwd)",
-      },
-      {
-        "<leader>fnf",
-        function()
-          require("neo-tree.command").execute({ toggle = true, dir = vim.fn.expand("%:p:h") })
-        end,
-        desc = "NeoTree (Directory of Current File)",
-      },
-      {
-        "<leader>fnr",
-        function()
-          require("neo-tree.command").execute({ toggle = true, dir = LazyVim.root() })
-        end,
-        desc = "NeoTree (Root Dir)",
-      },
+      { "<leader>fnc", explorer.cwd, desc = "NeoTree (cwd)" },
+      { "<leader>fnf", explorer.file, desc = "NeoTree (Directory of Current File)" },
+      { "<leader>fnr", explorer.root, desc = "NeoTree (Root Dir)" },
       {
         "<leader>ge",
         function()

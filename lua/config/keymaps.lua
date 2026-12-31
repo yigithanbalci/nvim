@@ -61,37 +61,26 @@ map("n", "_", ":horizontal resize -2<CR>", { desc = "Horizontal resize window(-)
 --   end
 -- end
 
--- NOTE: File Explorer mappings (single source of truth)
--- Controlled by _G.yeet.plugins.editor.file_explorer in plugins/config.lua
--- Default is snacks.explorer. Overridden when neo-tree, mini_files, or oil is selected.
--- Each plugin also has its own group: <leader>fn (neo-tree), <leader>fm (mini.files), <leader>fo (oil),
--- <leader>fS (snacks), followed by c (cwd), f (directory of current file) or r (root dir).
+-- NOTE: File Explorer mappings, controlled by _G.yeet.plugins.editor.file_explorer in plugins/config.lua
+-- Each enabled explorer adds its actions to _G.yeet.explorers from its own file in plugins/editor/:
+--   cwd (where Neovim was started), file (directory of current file), root (root dir)
+-- They also have their own groups with c, f and r for those three: <leader>fo (oil), <leader>fn (neo-tree),
+-- <leader>fm (mini.files), <leader>fS (snacks)
+--
+-- NOTE: two plugins use these keys for themselves inside their own buffers:
+--   <leader>e in Diffview windows: focus the file panel. Use <leader>fE for cwd there
+--   <leader>E in SQL buffers, once vim-dadbod-ui is loaded: edit bind parameters. Use the f key of the
+--   explorer's own group for the directory of current file there, e.g. <leader>fof
 local file_explorer = _G.yeet.plugins.editor.file_explorer or "snacks"
-local explorer_actions = {
-  snacks = {
-    cwd = function() Snacks.explorer() end,
-    root = function() Snacks.explorer({ cwd = LazyVim.root() }) end,
-  },
-  ["neo-tree"] = {
-    cwd = function() require("neo-tree.command").execute({ toggle = true, dir = vim.uv.cwd() }) end,
-    root = function() require("neo-tree.command").execute({ toggle = true, dir = LazyVim.root() }) end,
-  },
-  mini_files = {
-    cwd = function() require("mini.files").open(vim.uv.cwd(), true) end,
-    root = function() require("mini.files").open(vim.api.nvim_buf_get_name(0), true) end,
-  },
-  oil = {
-    cwd = function() require("oil").toggle_float() end,
-    root = function() require("oil").open() end,
-  },
-}
-local actions = explorer_actions[file_explorer]
-if actions then
-  map("n", "<leader>fe", actions.cwd, { desc = "File Explorer (cwd)" })
-  map("n", "<leader>fE", actions.root, { desc = "File Explorer (Root Dir)" })
+local explorer = _G.yeet.explorers[file_explorer]
+if explorer then
+  map("n", "<leader>fe", explorer.root, { desc = "File Explorer (Root Dir)" })
+  map("n", "<leader>fE", explorer.cwd, { desc = "File Explorer (cwd)" })
+  map("n", "<leader>e", "<leader>fE", { desc = "File Explorer (cwd)", remap = true })
+  map("n", "<leader>E", explorer.file, { desc = "File Explorer (Directory of Current File)" })
+else
+  vim.notify("file_explorer '" .. file_explorer .. "' is not enabled in plugins/config.lua", vim.log.levels.WARN)
 end
-map("n", "<leader>e", "<leader>fe", { desc = "File Explorer (cwd)", remap = true })
-map("n", "<leader>E", "<leader>fE", { desc = "File Explorer (Root Dir)", remap = true })
 
 --NOTE: Some fancy keymappings for not being able to remember them
 map("n", "<leader>fs", "<cmd>noautocmd w<cr>", { desc = "Save without formatting" })

@@ -2,6 +2,20 @@ if not _G.yeet.plugins.editor.oil.enabled then
   return {}
 end
 -- Oil file manager
+-- Used by the <leader>fo keys below, and by <leader>e / <leader>E when it is the chosen file_explorer
+local explorer = {
+  cwd = function()
+    require("oil").toggle_float(vim.uv.cwd())
+  end,
+  file = function()
+    require("oil").toggle_float()
+  end,
+  root = function()
+    require("oil").toggle_float(LazyVim.root())
+  end,
+}
+_G.yeet.explorers.oil = explorer
+
 return {
   {
     "stevearc/oil.nvim",
@@ -42,27 +56,9 @@ return {
     end,
     keys = {
       { "<leader>fo", "", desc = "+oil" },
-      {
-        "<leader>foc",
-        function()
-          require("oil").toggle_float(vim.uv.cwd())
-        end,
-        desc = "Oil (cwd)",
-      },
-      {
-        "<leader>fof",
-        function()
-          require("oil").toggle_float()
-        end,
-        desc = "Oil (Directory of Current File)",
-      },
-      {
-        "<leader>for",
-        function()
-          require("oil").toggle_float(LazyVim.root())
-        end,
-        desc = "Oil (Root Dir)",
-      },
+      { "<leader>foc", explorer.cwd, desc = "Oil (cwd)" },
+      { "<leader>fof", explorer.file, desc = "Oil (Directory of Current File)" },
+      { "<leader>for", explorer.root, desc = "Oil (Root Dir)" },
     },
   },
 }
