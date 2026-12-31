@@ -36,7 +36,7 @@ return {
       CustomOilBar = function()
         local path = vim.fn.expand("%")
         path = path:gsub("oil://", "")
-        return "  " .. vim.fn.fnamemodify(path, ":.")
+        return "  " .. vim.fn.fnamemodify(path, ":~") -- full path, with home as ~
       end
       require("oil").setup(opts)
     end,
