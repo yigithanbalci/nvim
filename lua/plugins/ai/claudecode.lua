@@ -29,11 +29,13 @@ return {
     end,
     keys = {
       -- Nullify LazyVim claudecode extra defaults to avoid conflicts
+      -- NOTE: false only disables the given mode (normal by default) and ft
       { "<leader>af", false },
       { "<leader>ar", false },
       { "<leader>aC", false },
       { "<leader>ab", false },
-      { "<leader>as", false },
+      { "<leader>as", false, mode = "v" },
+      { "<leader>as", false, ft = { "NvimTree", "neo-tree", "oil" } },
       -- NOTE: more convenient and I use that
       -- { "<leader>aa", false },
       { "<leader>ad", false },
