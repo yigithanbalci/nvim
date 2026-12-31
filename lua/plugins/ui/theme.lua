@@ -111,9 +111,22 @@ return {
         { name = "Catppuccin Mocha", colorscheme = "catppuccin-mocha" },
 
         -- Gruvbox (material and classic)
-        { name = "Gruvbox Material Soft", colorscheme = "gruvbox-material" }, -- set background via `vim.g`
-        { name = "Gruvbox Material Medium", colorscheme = "gruvbox-material" },
-        { name = "Gruvbox Material Hard", colorscheme = "gruvbox-material" },
+        -- NOTE: Gruvbox Material and Ayu read their style while loading, so set it in before, not after
+        {
+          name = "Gruvbox Material Soft",
+          colorscheme = "gruvbox-material",
+          before = [[vim.g.gruvbox_material_background="soft"]],
+        },
+        {
+          name = "Gruvbox Material Medium",
+          colorscheme = "gruvbox-material",
+          before = [[vim.g.gruvbox_material_background="medium"]],
+        },
+        {
+          name = "Gruvbox Material Hard",
+          colorscheme = "gruvbox-material",
+          before = [[vim.g.gruvbox_material_background="hard"]],
+        },
         { name = "Gruvbox (ellisonleao)", colorscheme = "gruvbox" },
 
         -- TokyoNight
@@ -123,9 +136,9 @@ return {
         { name = "TokyoNight Day", colorscheme = "tokyonight-day" },
 
         -- Ayu
-        { name = "Ayu Light", colorscheme = "ayu", after = [[vim.g.ayucolor="light"]] },
-        { name = "Ayu Mirage", colorscheme = "ayu", after = [[vim.g.ayucolor="light"]] },
-        { name = "Ayu Dark", colorscheme = "ayu", after = [[vim.g.ayucolor="dark"]] },
+        { name = "Ayu Light", colorscheme = "ayu", before = [[vim.g.ayucolor="light"]] },
+        { name = "Ayu Mirage", colorscheme = "ayu", before = [[vim.g.ayucolor="mirage"]] },
+        { name = "Ayu Dark", colorscheme = "ayu", before = [[vim.g.ayucolor="dark"]] },
       },
     },
     keys = {
