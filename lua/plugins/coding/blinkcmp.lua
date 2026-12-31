@@ -21,6 +21,11 @@ return {
         return "unknown"
       end
 
+      -- get current date
+      local function current_date()
+        return os.date("%Y-%m-%d")
+      end
+
       -- get line comment string for current filetype
       local function line_comment()
         local commentstring = vim.bo.commentstring
@@ -30,7 +35,7 @@ return {
         return commentstring:gsub("%%s", "")
       end
 
-      -- A snippet for each todo comment keyword: todo -> "-- TODO(<git username>): "
+      -- A snippet for each todo comment keyword: todo -> "-- TODO(<git username> <date>): "
       local snippets = {}
       for _, keyword in ipairs(require("config.todo_keywords").all()) do
         table.insert(
@@ -39,6 +44,8 @@ return {
             f(line_comment, {}), -- dynamic comment prefix
             t(keyword .. "("),
             f(git_username, {}),
+            t(" "),
+            f(current_date, {}),
             t("): "),
           })
         )
