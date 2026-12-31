@@ -7,6 +7,13 @@ return {
   {
     "nvim-neo-tree/neo-tree.nvim",
     keys = {
+      -- NOTE: drop the explorer keys of LazyVim's neo-tree extra. lazy.nvim sets a plugin's keys again when
+      -- it loads, so after e.g. <leader>ge these would replace mine from config/keymaps.lua, and <leader>e
+      -- would open neo-tree instead of editor.file_explorer until restart.
+      { "<leader>fe", false },
+      { "<leader>fE", false },
+      { "<leader>e", false },
+      { "<leader>E", false },
       -- NOTE: keep this group entry, it stops LazyVim from mapping <leader>fn to "New File".
       -- New File is on <leader>fN instead, details at the end of config/keymaps.lua
       { "<leader>fn", "", desc = "+neo-tree" },
