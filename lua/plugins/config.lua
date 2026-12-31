@@ -27,6 +27,7 @@ local cfg = {
     neo_tree = { enabled = true },
     mini_files = { enabled = true },
     oil = { enabled = true },
+    snacks_explorer = { enabled = true },
   },
   extras = { leetcode = { enabled = true }, sonarlint = { enabled = true } },
   formatters = { prettier = { enabled = true } },

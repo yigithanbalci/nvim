@@ -65,7 +65,7 @@ map("n", "_", ":horizontal resize -2<CR>", { desc = "Horizontal resize window(-)
 -- Controlled by _G.yeet.plugins.editor.file_explorer in plugins/config.lua
 -- Default is snacks.explorer. Overridden when neo-tree, mini_files, or oil is selected.
 -- Each plugin also has its own group: <leader>fn (neo-tree), <leader>fm (mini.files), <leader>fo (oil),
--- followed by c (cwd), f (directory of current file) or r (root dir).
+-- <leader>fS (snacks), followed by c (cwd), f (directory of current file) or r (root dir).
 local file_explorer = _G.yeet.plugins.editor.file_explorer or "snacks"
 local explorer_actions = {
   snacks = {
