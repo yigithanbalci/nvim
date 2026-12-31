@@ -7,19 +7,29 @@ return {
   {
     "nvim-neo-tree/neo-tree.nvim",
     keys = {
+      -- NOTE: keep this group entry, it stops LazyVim from mapping <leader>fn to "New File".
+      -- New File is on <leader>fN instead, details at the end of config/keymaps.lua
+      { "<leader>fn", "", desc = "+neo-tree" },
       {
-        "<leader>fn",
-        function()
-          require("neo-tree.command").execute({ toggle = true, dir = LazyVim.root() })
-        end,
-        desc = "Explorer NeoTree (Root Dir)",
-      },
-      {
-        "<leader>fN",
+        "<leader>fnc",
         function()
           require("neo-tree.command").execute({ toggle = true, dir = vim.uv.cwd() })
         end,
-        desc = "Explorer NeoTree (cwd)",
+        desc = "NeoTree (cwd)",
+      },
+      {
+        "<leader>fnf",
+        function()
+          require("neo-tree.command").execute({ toggle = true, dir = vim.fn.expand("%:p:h") })
+        end,
+        desc = "NeoTree (Directory of Current File)",
+      },
+      {
+        "<leader>fnr",
+        function()
+          require("neo-tree.command").execute({ toggle = true, dir = LazyVim.root() })
+        end,
+        desc = "NeoTree (Root Dir)",
       },
       {
         "<leader>ge",

@@ -64,7 +64,8 @@ map("n", "_", ":horizontal resize -2<CR>", { desc = "Horizontal resize window(-)
 -- NOTE: File Explorer mappings (single source of truth)
 -- Controlled by _G.yeet.plugins.editor.file_explorer in plugins/config.lua
 -- Default is snacks.explorer. Overridden when neo-tree, mini_files, or oil is selected.
--- Each plugin still keeps its own direct-access keys (e.g. <leader>fn, <leader>fm, <leader>fo).
+-- Each plugin also has its own group: <leader>fn (neo-tree), <leader>fm (mini.files), <leader>fo (oil),
+-- followed by c (cwd), f (directory of current file) or r (root dir).
 local file_explorer = _G.yeet.plugins.editor.file_explorer or "snacks"
 local explorer_actions = {
   snacks = {
@@ -122,6 +123,12 @@ map({ "n", "x" }, "<leader>gvY", function()
 end, { desc = "Git Browse (copy)" })
 --#endregion
 
---NOTE: put it here for reminding, probably never gonna use 
---and overridden by neotree. 
---map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
+-- NOTE: New File, moved from LazyVim's default <leader>fn to <leader>fN
+-- `:enew` opens an empty, unnamed buffer in the current window. Nothing is created on disk
+-- until it is saved with `:w path/to/file`, and the previous file stays open in the background.
+--
+-- <leader>fn is the neo-tree group here (fnc, fnf, fnr), see plugins/editor/neo-tree.lua.
+-- LazyVim skips its own <leader>fn only if a plugin spec already has that exact key, so the
+-- `{ "<leader>fn", "", desc = "+neo-tree" }` entry there has to stay. Without it "New File" comes
+-- back on <leader>fn, and pausing longer than 'timeoutlen' before c/f/r opens an empty buffer.
+map("n", "<leader>fN", "<cmd>enew<cr>", { desc = "New File" })

@@ -41,21 +41,27 @@ return {
       require("oil").setup(opts)
     end,
     keys = {
+      { "<leader>fo", "", desc = "+oil" },
       {
-        "<leader>fo",
+        "<leader>foc",
+        function()
+          require("oil").toggle_float(vim.uv.cwd())
+        end,
+        desc = "Oil (cwd)",
+      },
+      {
+        "<leader>fof",
         function()
           require("oil").toggle_float()
         end,
-        desc = "Oil Toggle Float",
-        remap = true,
+        desc = "Oil (Directory of Current File)",
       },
       {
-        "<leader>fO",
+        "<leader>for",
         function()
-          require("oil").open()
+          require("oil").toggle_float(LazyVim.root())
         end,
-        desc = "Explorer Oil (cwd)",
-        remap = true,
+        desc = "Oil (Root Dir)",
       },
     },
   },
